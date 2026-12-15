@@ -888,6 +888,7 @@ addEventListener("dragover",e=>e.preventDefault());addEventListener("drop",e=>e.
 let saved=null;try{localStorage.removeItem(KEY)}catch(e){}   /* no se guarda nada; borra lo que dejaran versiones anteriores */
 if(saved&&MODELS[saved.m]){setModel(saved.m);Object.assign(tipos,saved.t);setData(saved.d||{});setLegal(saved.d||{});avisado=saved.v||"";if(Array.isArray(saved.items)&&saved.items.length)items=saved.items}
 drawRows();render();
+if(location.hash==="#ejemplo"){const c=window.confirm;window.confirm=()=>true;$("sample").click();window.confirm=c}   /* enlace con datos ficticios ya cargados */
 if(window.claude&&claude.use)claude.use("downloads").then(ns=>{dlNS=ns}).catch(()=>{});
 }
 </script>
