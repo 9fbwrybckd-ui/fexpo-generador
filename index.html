@@ -507,9 +507,10 @@ const LEGAL="slino@fexpocruz.com.bo";
 const CAP=[["alc","Se consumen bebidas alcohólicas"],["mus","Se tendrá presentación musical"],["mas","Es un evento masivo (festival, concierto, etc.)"],["ent","Se venden entradas al público"]];
 function legalReasons(d){const r=CAP.filter(([k])=>d.cap&&d.cap[k]).map(x=>x[1]);if(d.cli==="nue")r.push("Cliente nuevo: corresponde iniciar la debida diligencia, si aplica");return r}
 const ASK=["cliente","nit","rep","ci","poder","fPoder","notaria","domicilio","email","tel"];
+const wa=t=>{t=String(t||"").replace(/\D/g,"");return t.length===8?"591"+t:t};
 function askBtns(missing,d,labels){const f=missing.filter(x=>ASK.includes(x));if(!f.length)return"";
  const msg=`Buenos días. Para preparar su contrato con FEXPOCRUZ${d.ev?` (EV ${d.ev})`:""} necesitamos que nos envíe los siguientes datos:\n`+f.map(x=>"- "+(labels[x]||x)).join("\n")+"\nMuchas gracias.";
- return `<p class="gh">Pedir al cliente los datos que faltan</p><p><a class="btn2" target="_blank" rel="noopener" href="https://wa.me/${String(d.tel||"").replace(/\D/g,"")}?text=${encodeURIComponent(msg)}">Por WhatsApp</a> <a class="btn2" href="mailto:${encodeURIComponent(d.email||"")}?subject=${encodeURIComponent("Datos para su contrato con FEXPOCRUZ")}&body=${encodeURIComponent(msg)}">Por correo</a></p>`}
+ return `<p class="gh">Pedir al cliente los datos que faltan</p><p><a class="btn2" target="_blank" rel="noopener" href="https://wa.me/${wa(d.tel)}?text=${encodeURIComponent(msg)}">Por WhatsApp</a> <a class="btn2" href="mailto:${encodeURIComponent(d.email||"")}?subject=${encodeURIComponent("Datos para su contrato con FEXPOCRUZ")}&body=${encodeURIComponent(msg)}">Por correo</a></p>`}
 function legalMail(m,d,items){
  const t=k=>String(d[k]??"").trim()||"(sin llenar)",j=emp(m,d),F=fields(m,d);
  const tot=F.includes("anexo")?money(total(items),cur(m)):F.includes("monto")&&num(d.monto)>0?money(num(d.monto),cur(m))+" (reserva)":"no aplica";
