@@ -344,7 +344,7 @@ details.paste textarea{margin-top:0}
 <p class="note" style="margin:0 0 14px">Las condiciones generales del contrato no se pueden modificar.</p>
 <div class="todo" id="todo" aria-live="polite"></div>
 <div class="alerts" id="alerts"></div>
-<div class="legalbox hide" id="legalBox" role="region" aria-labelledby="legalT"><b id="legalT">Corresponde informar a Legal</b><ul id="legalWhy"></ul><button type="button" class="btn2" id="legalBtn">Informar a Legal por correo</button><p class="hint show" id="legalHint">Se abrirá su programa de correo con el mensaje redactado para slino@fexpocruz.com.bo. Usted deberá revisarlo y enviarlo. El contrato permanecerá en <b style="display:inline;font-size:inherit">stand by</b> hasta la confirmación de Legal.</p></div>
+<div class="legalbox hide" id="legalBox" role="region" aria-labelledby="legalT"><b id="legalT">Corresponde informar a Legal</b><ul id="legalWhy"></ul><button type="button" class="btn2" id="legalBtn">Informar a Legal por correo</button><p class="hint show" id="legalHint">Se abrirá su programa de correo con el mensaje redactado para <span id="legalTo">slino@fexpocruz.com.bo</span>. Usted deberá revisarlo y enviarlo. El contrato permanecerá en <b style="display:inline;font-size:inherit">stand by</b> hasta la confirmación de Legal.</p></div>
 <button type="button" class="btn2 ver" id="verBtn" aria-expanded="false" aria-controls="paper">Ver contrato</button>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px"><button type="button" class="btn2" id="copy">Copiar texto</button></div>
 <p class="msg" id="msg" role="status"></p>
@@ -531,7 +531,7 @@ function parseGenerales(text){
 /* ===== Aviso a Legal: no entra al texto del contrato, solo al correo ===== */
 const LEGAL="slino@fexpocruz.com.bo";
 /* Hugo recibe el aviso solo si hay casillas de capacidad marcadas (alcohol, música, masivo, entradas); cliente nuevo va solo a Lino */
-const HUGO="";
+const HUGO="hhinojosa@fexpocruz.com.bo";
 /* Dirección del script de Google que envía el aviso solo (ver aviso-legal.gs). Vacía = se abre el correo ya redactado. */
 const AVISO_URL="";
 const CAP=[["alc","Se consumen bebidas alcohólicas"],["mus","Se tendrá presentación musical"],["mas","Es un evento masivo (festival, concierto, etc.)"],["ent","Se venden entradas al público"]];
@@ -816,6 +816,7 @@ function render(){
  $("kdCount").textContent=`${C.length} datos${nf?`, ${nf} con notas`:""}`;
  $("params").innerHTML=C.map(([l,v,n])=>`<tr><th scope="row">${esc(l)}</th><td><span class="${v.startsWith("No figura")?"no":"v"}">${esc(v)}</span>${n.map(x=>`<span class="fl">${esc(x)}</span>`).join("")}</td></tr>`).join("");
  const why=legalReasons(d),key=why.join("|");
+ $("legalTo").textContent=CAP.some(([k])=>d.cap&&d.cap[k])?LEGAL+" y "+HUGO:LEGAL;
  $("legalBox").classList.toggle("hide",!why.length);$("legalWhy").innerHTML=why.map(x=>`<li>${esc(x)}</li>`).join("");
  $("evY").textContent=String(d.ev||"").includes("/")?"":"/ "+(String(d.fFirma||d.fEvento||"").slice(0,4)||new Date().getFullYear());
  $("ddBox").classList.toggle("hide",d.cli!=="nue");
