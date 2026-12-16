@@ -287,6 +287,7 @@ details.paste textarea{margin-top:0}
 <div class="cur-row" style="margin:0 0 20px"><span class="lbl" id="cliL">Cliente en FEXPOCRUZ <span class="rq" aria-hidden="true">*</span></span><div class="seg" id="cli" tabindex="-1" role="radiogroup" aria-labelledby="cliL"><label><input type="radio" name="cli" value="rec"><span>Cliente recurrente</span></label><label><input type="radio" name="cli" value="nue"><span>Cliente nuevo</span></label></div></div><div class="legalbox hide" id="ddBox" style="margin:-8px 0 20px"><b>Cliente nuevo: avisar a Legal</b><p class="hint show" style="margin:0 0 10px">Legal analiza si corresponde realizar la «Debida Diligencia».</p><button type="button" class="btn2" id="ddBtn">Avisar a Legal por correo</button></div>
 <p class="err" id="e-cli" hidden style="margin:-12px 0 16px"></p>
 <div class="grid">
+<div class="s6" style="grid-column:1/-1"><label class="drop" id="genDrop" for="genFile"><input type="file" class="sr" id="genFile" accept=".pdf,image/*" multiple><b>Cargar NIT y Poder (PDF o foto)</b><span>Arrastre aquí los archivos o <u>selecciónelos</u>. Se llenan las generales de ley. Los archivos no se suben a ningún lado.</span></label><div id="genSum" class="cotsum" role="status" hidden></div></div>
 <div class="fld s6" data-f="cliente"><div class="lh"><label for="cliente">Nombre del cliente</label></div><input id="cliente" placeholder="Ej.: Comercial Andina S.R.L." aria-describedby="h-cliente e-cliente"><p class="hint show" id="h-cliente">Transcribir el nombre de la empresa conforme se detalla en el NIT.</p><p class="err" id="e-cliente" hidden></p></div>
 <div class="fld s2" data-f="nit"><div class="lh"><label for="nit">NIT</label><button type="button" class="qm" aria-expanded="false" aria-controls="h-nit" aria-label="Qué es: NIT">?</button></div><input id="nit" placeholder="Ej.: 1023456027" aria-describedby="h-nit e-nit" inputmode="numeric"><p class="hint" id="h-nit"><b>NIT</b>: número de identificación tributaria. Figura en las facturas de la empresa.</p><p class="err" id="e-nit" hidden></p></div>
 <div class="fld s4" data-f="rep"><div class="lh"><label for="rep">Representante legal (quien firma)</label></div><input id="rep" placeholder="Ej.: Juan Pérez Rojas" aria-describedby="e-rep"><p class="err" id="e-rep" hidden></p></div>
@@ -502,8 +503,35 @@ function checks(m,d,items,labels){
  return out}
 
 
+/* ===== generales de ley desde el NIT y el Poder ===== */
+const MESES_G=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const plano=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\bun\b/g,"uno").replace(/veintiun\b/g,"veintiuno").replace(/setiembre/g,"septiembre");
+function fechaDe(t){
+ const x=plano(t),M=MESES_G.join("|"),num_={};for(const n of [...Array(31).keys()].map(i=>i+1).concat([...Array(41).keys()].map(i=>i+2000)))num_[plano(words(n))]=n;
+ const W="[a-z]+(?: y [a-z]+)?",iso=(y,m,d)=>y>1990&&d>=1&&d<=31&&m>=1&&m<=12?`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`:"",out=[];
+ for(const m of x.matchAll(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})\b/g))out.push([m.index,iso(+m[3],+m[2],+m[1])]);
+ for(const m of x.matchAll(new RegExp(`\\b(\\d{1,2}|${W}) (?:dias? )?(?:del mes )?de (${M}) (?:de |del )?(?:el )?(?:ano )?(\\d{4}|dos mil(?: ${W})?)`,"g"))){
+  const dia=/\d/.test(m[1])?+m[1]:num_[m[1]]||num_[m[1].split(" ").pop()],ano=/\d/.test(m[3])?+m[3]:num_[m[3]]||num_[m[3].split(" y ")[0]];
+  out.push([m.index,iso(ano,MESES_G.indexOf(m[2])+1,dia)])}
+ return(out.filter(o=>o[1]).sort((a,b)=>a[0]-b[0])[0]||[0,""])[1]}
+function parseGenerales(text){
+ const lines=text.replace(/\bN\s?[*”“"'?°º]+\s*(?=\d)/g,"Nº ").split(/\n/).map(l=>l.replace(/\s+/g," ").trim()).filter(Boolean),f=lines.join(" "),R={};
+ const set=(k,v)=>{v=String(v||"").trim().replace(/[\s,;:.]+$/,m=>/S\.\s?[RA]\.\s?[LA]?\.$/.test(v)?m:"");if(v&&!R[k])R[k]=v};
+ const etiqueta=re=>{for(let i=0;i<lines.length;i++){const m=lines[i].match(re);if(m)return(m[1]||lines[i+1]||"").trim()}return""};
+ let m=f.match(/(?:\bNIT\b|identificaci[oó]n tributaria)\D{0,60}?(\d{7,13})/i);if(m)set("nit",m[1]);
+ set("cliente",etiqueta(/(?:nombre o )?raz[oó]n social\s*:?\s*(.*?)(?=\s+(?:NIT|Domicilio)\b|$)/i));
+ set("domicilio",etiqueta(/domicilio(?: fiscal| legal| tributario)?\s*:\s*(.*)$/i));
+ if(/\bpoder\b|testimonio/i.test(f)){
+  m=f.match(/(?:testimonio|poder)\D{0,45}?(\d{1,6}\s?\/\s?\d{4})/i);if(m){set("poder",m[1].replace(/\s/g,""));set("fPoder",fechaDe(f.slice(m.index)))}
+  set("fPoder",fechaDe(f));
+  m=f.match(/notar[ií]a(?: de fe p[uú]blica)?(?: de primera clase)?\s*(?:N(?:ro|o)?\s?[.°º]*\s*)(\d{1,4})/i);if(m)set("notaria",m[1]);
+  m=f.match(/a favor (?:de la |del |de )(?:(?:el|la) )?(?:(?:se[ñn]or[a]?|sra?\.|ciudadan[oa]|lic\.|ing\.)\s*)*([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñ ]{5,60}?)(?=\s*(?:,|;|\.| con | titular | mayor | portador| para ))/i);
+  if(m){set("rep",m[1]);const c=f.slice(m.index).match(/(?:c[eé]dula de identidad|\bC\.?\s?I\.?)\s*(?:N(?:ro|o)?\s?[.°º]*\s*)?[:.]?\s*(\d{5,10}(?:-[0-9][A-Z])?)(?:[\s-]*(SC|LP|CB|CH|OR|PT|TJ|BE|PD)\b)?/i);if(c)set("ci",c[1]+(c[2]?" "+c[2]:""))}}
+ return R}
 /* ===== Aviso a Legal: no entra al texto del contrato, solo al correo ===== */
 const LEGAL="slino@fexpocruz.com.bo";
+/* Dirección del script de Google que envía el aviso solo (ver aviso-legal.gs). Vacía = se abre el correo ya redactado. */
+const AVISO_URL="";
 const CAP=[["alc","Se consumen bebidas alcohólicas"],["mus","Se tendrá presentación musical"],["mas","Es un evento masivo (festival, concierto, etc.)"],["ent","Se venden entradas al público"]];
 function legalReasons(d){const r=CAP.filter(([k])=>d.cap&&d.cap[k]).map(x=>x[1]);if(d.cli==="nue")r.push("Cliente nuevo: corresponde iniciar la debida diligencia, si aplica");return r}
 const ASK=["cliente","nit","rep","ci","poder","fPoder","notaria","domicilio","email","tel"];
@@ -798,14 +826,22 @@ $("f").addEventListener("change",later);
 $("f").addEventListener("focusout",e=>{const id=e.target.id;if(IDS.includes(id)&&!touched.has(id)){touched.add(id);later()}});
 $("f").addEventListener("submit",e=>e.preventDefault());
 $("cli").addEventListener("change",()=>touched.add("cli"));
-["legalBtn","ddBtn"].forEach(id=>$(id).addEventListener("click",()=>{const d=data();avisado=legalReasons(d).join("|");render();location.href=legalMail(model(),d,items)}));
+const enviados=new Set();
+async function enviarAviso(m,d){
+ const q=new URLSearchParams(legalMail(m,d,items).split("?")[1]),body=JSON.stringify({asunto:q.get("subject"),texto:q.get("body"),permisos:CAP.some(([k])=>d.cap&&d.cap[k])});
+ if(enviados.has(body))return true;
+ try{const j=await(await fetch(AVISO_URL,{method:"POST",body})).json();if(j.ok){enviados.add(body);avisado=legalReasons(d).join("|");render();return true}}catch(e){}
+ return false}
+["legalBtn","ddBtn"].forEach(id=>$(id).addEventListener("click",async()=>{const d=data();
+ if(AVISO_URL){say("Enviando a Legal…");if(await enviarAviso(model(),d))return say("Aviso enviado a Legal.");say("No se pudo enviar solo. Se abre el correo para enviarlo a mano.")}
+ avisado=legalReasons(d).join("|");render();location.href=legalMail(model(),d,items)}));
 $("modelo").addEventListener("change",e=>{if(e.target.name==="tipo")tipos[kind(model())]=e.target.value;drawRows();render()});
 $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;items.splice(+b.dataset.del,1);drawRows();render()});
 $("add").addEventListener("click",()=>{const last=items[items.length-1];items.push({cat:last?last.cat:"",desc:"",qty:1,pu:""});drawRows();render();$("rows").querySelectorAll("tr:last-child input")[1].focus()});
 $("doPaste").addEventListener("click",()=>{const r=parsePaste($("paste").value,items.length?items[items.length-1].cat:"");
  items=items.filter(it=>it.desc||it.pu!=="").concat(r.out);if(!r.bad)$("paste").value="";drawRows();render();say(r.out.length+" filas agregadas."+(r.bad?` ${r.bad} no se entendieron (revise los números).`:""))});
 $("sample").addEventListener("click",()=>{if(!confirm("Se reemplaza lo escrito por datos de ejemplo (ficticios). ¿Continuar?"))return;const s=sample(model(),data().tipo);setData(s.d);setLegal(s.d);avisado="";items=s.items;drawRows();render();say("Ejemplo cargado con datos ficticios.")});
-$("clear").addEventListener("click",()=>{if(!confirm("Se borran los datos escritos. ¿Continuar?"))return;setData({});setLegal({});avisado="";Object.assign(tipos,TIPOS);items=blank();$("cotSum").hidden=true;$("cotMsg").textContent="";touched.clear();showAll=false;drawRows();render();say("Formulario en blanco.");$("paso1").scrollIntoView()});
+$("clear").addEventListener("click",()=>{if(!confirm("Se borran los datos escritos. ¿Continuar?"))return;setData({});setLegal({});avisado="";Object.assign(tipos,TIPOS);items=blank();$("cotSum").hidden=true;$("genSum").hidden=true;$("cotMsg").textContent="";touched.clear();showAll=false;drawRows();render();say("Formulario en blanco.");$("paso1").scrollIntoView()});
 $("todo").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();const f=a.dataset.go,el=f==="anexo"?$("rows").querySelector("input")||$("add"):$(f);el.scrollIntoView({block:"center"});el.focus({preventScroll:true})});
 document.addEventListener("click",e=>{const q=e.target.closest(".qm");if(!q)return;e.preventDefault();const h=$(q.getAttribute("aria-controls")),o=!h.classList.contains("show");h.classList.toggle("show",o);q.setAttribute("aria-expanded",o)});
 $("verBtn").addEventListener("click",()=>{const o=$("paper").classList.toggle("open");$("verBtn").setAttribute("aria-expanded",o);$("verBtn").textContent=o?"Ocultar contrato":"Ver contrato"});
@@ -818,7 +854,8 @@ $("dl").addEventListener("click",async()=>{
  try{say("Generando…");const blob=new Blob([docx(m,d,items)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
   if(dlNS)await dlNS.save({filename:name,data:blob});
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
-  say("Contrato descargado: "+name)}
+  say("Contrato descargado: "+name);
+  if(AVISO_URL)say("Contrato descargado. "+(await enviarAviso(m,d)?"Los datos se enviaron a Legal.":"No se pudo avisar a Legal: use el botón «Avisar a Legal»."))}
  catch(e){say(e&&e.code==="declined"?"Descarga cancelada.":"No se pudo descargar ("+(e&&(e.code||e.message)||"error")+").")}});
 /* paso actual según lo que se ve en pantalla */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const n=e.target.dataset.step;
@@ -887,6 +924,34 @@ $("cotFile").addEventListener("change",e=>{e.stopPropagation();const f=[...e.tar
 $("cotSum").addEventListener("click",e=>{const b=e.target.closest("[data-use]");if(!b)return;$(b.dataset.use).value=$("cotSum").dataset.enc;b.textContent="Puesto.";b.disabled=true;render()});
 for(const t of ["dragenter","dragover","dragleave","drop"])$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.toggle("over",t==="dragenter"||t==="dragover");if(t==="drop")encolar([...e.dataTransfer.files])});
 addEventListener("dragover",e=>e.preventDefault());addEventListener("drop",e=>e.preventDefault());   /* soltar fuera no debe abrir el archivo */
+/* NIT y Poder: el texto se lee del PDF; si es escaneado o foto, se reconoce aquí mismo (OCR) */
+let ocr=null;
+async function reconocer(img){
+ if(!window.Tesseract)await script("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+ ocr=ocr||await Tesseract.createWorker("spa",1,{cacheMethod:"none"});
+ return(await ocr.recognize(img)).data.text}
+async function textoDe(file){
+ if(file.type.startsWith("image/"))return reconocer(file);
+ const pages=await extraerPdf(await file.arrayBuffer());
+ let t=pages.map(its=>{const L=[];for(const i of its){const l=L.find(l=>Math.abs(l.y-i.y)<3);l?l.i.push(i):L.push({y:i.y,i:[i]})}
+  return L.sort((a,b)=>b.y-a.y).map(l=>l.i.sort((a,b)=>a.x-b.x).map(i=>i.s).join(" ")).join("\n")}).join("\n");
+ if(t.replace(/\s/g,"").length>80)return t;
+ const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;t="";
+ for(let p=1;p<=Math.min(pdf.numPages,8);p++){const pg=await pdf.getPage(p),vp=pg.getViewport({scale:2}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
+  await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;t+=await reconocer(c)+"\n"}
+ return t}
+const GEN={cliente:"Nombre de la empresa",nit:"NIT",domicilio:"Domicilio",rep:"Representante legal",ci:"C.I.",poder:"Nº de poder",fPoder:"Fecha del poder",notaria:"Notaría"};
+async function cargarGenerales(files){
+ const box=$("genSum"),got=[],kept=[],bad=[];box.hidden=false;
+ for(const f of files){box.textContent="Leyendo "+f.name+"… (una foto o un escaneo puede tardar un minuto)";
+  try{const R=parseGenerales(await textoDe(f));if(!Object.keys(R).length){bad.push(f.name+": no reconocí datos de un NIT ni de un Poder");continue}
+   for(const [k,v] of Object.entries(R)){const old=$(k).value.trim();if(!old){$(k).value=v;got.push(k)}else if(old.toLowerCase()!==v.toLowerCase())kept.push(`${GEN[k]}: el archivo dice «${v}»`)}}
+  catch(e){bad.push(f.name+": no se pudo leer ("+(e&&e.message||e||"error")+")")}}
+ const li=a=>"<ul>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
+ box.innerHTML=(got.length?"<b>Se llenó solo. Compare cada dato con el documento:</b>"+li(got.map(k=>`${GEN[k]}: ${$(k).value}`)):"<b>No se llenó ningún dato nuevo.</b>")+(kept.length?"<p>Ya estaba escrito y no se cambió:</p>"+li(kept):"")+(bad.length?li(bad):"");
+ render()}
+$("genFile").addEventListener("change",e=>{e.stopPropagation();const f=[...e.target.files];e.target.value="";cargarGenerales(f)});
+for(const t of ["dragenter","dragover","dragleave","drop"])$("genDrop").addEventListener(t,e=>{e.preventDefault();$("genDrop").classList.toggle("over",t==="dragenter"||t==="dragover");if(t==="drop")cargarGenerales([...e.dataTransfer.files])});
 let saved=null;try{localStorage.removeItem(KEY)}catch(e){}   /* no se guarda nada; borra lo que dejaran versiones anteriores */
 if(saved&&MODELS[saved.m]){setModel(saved.m);Object.assign(tipos,saved.t);setData(saved.d||{});setLegal(saved.d||{});avisado=saved.v||"";if(Array.isArray(saved.items)&&saved.items.length)items=saved.items}
 drawRows();render();
