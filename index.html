@@ -266,7 +266,7 @@ details.paste textarea{margin-top:0}
 <div class="cot">
 <label class="drop" id="drop" for="cotFile"><input type="file" class="sr" id="cotFile" accept=".pdf,.pptx,.xlsx" multiple><b>Cargar cotización (PDF, PowerPoint o Excel)</b><span>Arrastre aquí el archivo o <u>seleccione</u>. Se llenan el evento, la fecha, el salón y la lista de servicios.</span></label>
 <p class="hint">El archivo se lee en su computadora y no se envía a ningún lado. Para PDF se necesita internet la primera vez (lector PDF.js).</p>
-<p class="msg" id="cotMsg" role="status"></p><div id="cotSum" class="cotsum" hidden></div>
+<p class="msg" id="cotMsg" role="status"></p><div id="cotSum" class="cotsum" hidden></div><p class="lead" style="margin:14px 0"><b>Registre los datos del cliente.</b></p>
 </div>
 <div id="modelo"><fieldset style="border:0;margin:0;padding:0"><legend class="sr">Tipo de contrato</legend><div class="tiles">
 <label class="tile"><input type="radio" name="fam" value="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V6l7-3v18M12 8h7v13M8 8h1M8 12h1M8 16h1M15 12h1M15 16h1"/></svg><b>Arrendamiento y servicios</b><small>Alquiler de un salón con servicios. Para empresa o persona natural.</small></label>
@@ -279,7 +279,7 @@ details.paste textarea{margin-top:0}
 </div>
 <p class="persona" id="persona"></p>
 <div class="grid" style="margin-top:24px">
-<div class="fld s2" data-f="ev"><div class="lh"><label for="ev">Número de evento</label></div><input id="ev" placeholder="Ej.: 361" aria-describedby="h-ev e-ev"><p class="hint" id="h-ev">El número que el área comercial le asignó al evento.</p><p class="err" id="e-ev" hidden></p></div>
+<div class="fld s2" data-f="ev"><div class="lh"><label for="ev">Número de evento</label></div><div style="display:flex;align-items:center;gap:6px;margin-right:4px"><b style="margin-top:6px">E.V.</b><input id="ev" inputmode="numeric" placeholder="Ej.: 350" aria-describedby="h-ev e-ev" style="min-width:0;flex:1;width:auto"><b id="evY" style="margin-top:6px;white-space:nowrap"></b></div><p class="hint show" id="h-ev">Escriba solo el número. «E.V.» y el año se ponen solos.</p><p class="err" id="e-ev" hidden></p></div>
 <div class="fld s2" data-f="fFirma"><div class="lh"><label for="fFirma">Fecha de firma</label></div><input id="fFirma" aria-describedby="h-fFirma e-fFirma" type="date"><p class="hint" id="h-fFirma">El día en que se firmará el contrato.</p><p class="err" id="e-fFirma" hidden></p></div>
 </div>
 </section>
@@ -514,10 +514,11 @@ function askBtns(missing,d,labels){const f=missing.filter(x=>ASK.includes(x));if
 function legalMail(m,d,items){
  const t=k=>String(d[k]??"").trim()||"(sin llenar)",j=emp(m,d),F=fields(m,d);
  const tot=F.includes("anexo")?money(total(items),cur(m)):F.includes("monto")&&num(d.monto)>0?money(num(d.monto),cur(m))+" (reserva)":"no aplica";
- const L=["Aviso a Legal desde el generador de contratos.","",`Contrato: ${MODELS[m].n}`,`Evento: EV ${t("ev")} · ${t("evento")}`,`Salón: ${t("lugar")}`,`Fecha del evento: ${d.fEvento?longDate(d.fEvento):"(sin llenar)"}`,
+ const L=["Aviso a Legal desde el generador de contratos.","",`Contrato: ${MODELS[m].n}`,`Evento: E.V. ${t("ev")}${t("ev").includes("/")?"":"/"+(String(d.fFirma||d.fEvento||"").slice(0,4)||new Date().getFullYear())} · ${t("evento")}`,`Salón: ${t("lugar")}`,`Fecha del evento: ${d.fEvento?longDate(d.fEvento):"(sin llenar)"}`,
   `Cliente: ${t("cliente")} (${d.cli==="nue"?"cliente nuevo":d.cli==="rec"?"cliente recurrente":"sin indicar"})`,
-  j?`NIT: ${t("nit")} · Representante: ${t("rep")} · C.I.: ${t("ci")}`:`C.I.: ${t("ci")}`,`Total: ${tot}`,"","Motivo del aviso:",...legalReasons(d).map(x=>"- "+x)];
- return `mailto:${LEGAL}?subject=${encodeURIComponent(`Aviso a Legal · EV ${String(d.ev||"").trim()||"s/n"} · ${String(d.cliente||"").trim()||"sin nombre"}`)}&body=${encodeURIComponent(L.join("\r\n"))}`}
+  j?`NIT: ${t("nit")} · Representante: ${t("rep")} · C.I.: ${t("ci")}`:`C.I.: ${t("ci")}`,
+  ...(j?[`Poder notarial Nº ${t("poder")} del ${d.fPoder?longDate(d.fPoder):"(sin llenar)"} · Notaría Nº ${t("notaria")}`]:[`Domicilio: ${t("domicilio")}`]),`Correo: ${t("email")}${String(d.tel||"").trim()?" · Teléfono: "+t("tel"):""}`,`Total: ${tot}`,"","Motivo del aviso:",...legalReasons(d).map(x=>"- "+x)];
+ return `mailto:${LEGAL}?subject=${encodeURIComponent(`Aviso a Legal · E.V. ${String(d.ev||"").trim()||"s/n"} · ${String(d.cliente||"").trim()||"sin nombre"}`)}&body=${encodeURIComponent(L.join("\r\n"))}`}
 
 /* ===== Cotización (PDF, PPTX o XLSX) -> datos del contrato. Sin DOM: check.py lo prueba en Node ===== */
 const MESN={enero:1,febrero:2,marzo:3,abril:4,mayo:5,junio:6,julio:7,agosto:8,septiembre:9,setiembre:9,octubre:10,noviembre:11,diciembre:12};
@@ -786,6 +787,7 @@ function render(){
  $("params").innerHTML=C.map(([l,v,n])=>`<tr><th scope="row">${esc(l)}</th><td><span class="${v.startsWith("No figura")?"no":"v"}">${esc(v)}</span>${n.map(x=>`<span class="fl">${esc(x)}</span>`).join("")}</td></tr>`).join("");
  const why=legalReasons(d),key=why.join("|");
  $("legalBox").classList.toggle("hide",!why.length);$("legalWhy").innerHTML=why.map(x=>`<li>${esc(x)}</li>`).join("");
+ $("evY").textContent=String(d.ev||"").includes("/")?"":"/ "+(String(d.fFirma||d.fEvento||"").slice(0,4)||new Date().getFullYear());
  $("ddBox").classList.toggle("hide",d.cli!=="nue");
  $("legalRem").classList.toggle("hide",!why.length||avisado===key);
  return err}
