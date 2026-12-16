@@ -530,6 +530,8 @@ function parseGenerales(text){
  return R}
 /* ===== Aviso a Legal: no entra al texto del contrato, solo al correo ===== */
 const LEGAL="slino@fexpocruz.com.bo";
+/* Hugo recibe el aviso solo si hay casillas de capacidad marcadas (alcohol, música, masivo, entradas); cliente nuevo va solo a Lino */
+const HUGO="";
 /* Dirección del script de Google que envía el aviso solo (ver aviso-legal.gs). Vacía = se abre el correo ya redactado. */
 const AVISO_URL="";
 const CAP=[["alc","Se consumen bebidas alcohólicas"],["mus","Se tendrá presentación musical"],["mas","Es un evento masivo (festival, concierto, etc.)"],["ent","Se venden entradas al público"]];
@@ -546,7 +548,7 @@ function legalMail(m,d,items){
   `Cliente: ${t("cliente")} (${d.cli==="nue"?"cliente nuevo":d.cli==="rec"?"cliente recurrente":"sin indicar"})`,
   j?`NIT: ${t("nit")} · Representante: ${t("rep")} · C.I.: ${t("ci")}`:`C.I.: ${t("ci")}`,
   ...(j?[`Poder notarial Nº ${t("poder")} del ${d.fPoder?longDate(d.fPoder):"(sin llenar)"} · Notaría Nº ${t("notaria")}`]:[`Domicilio: ${t("domicilio")}`]),`Correo: ${t("email")}${String(d.tel||"").trim()?" · Teléfono: "+t("tel"):""}`,`Total: ${tot}`,"","Motivo del aviso:",...(legalReasons(d).length?legalReasons(d):["Revisar los datos generales del cliente"]).map(x=>"- "+x)];
- return `mailto:${LEGAL}?subject=${encodeURIComponent(`Aviso a Legal · E.V. ${String(d.ev||"").trim()||"s/n"} · ${String(d.cliente||"").trim()||"sin nombre"}`)}&body=${encodeURIComponent(L.join("\r\n"))}`}
+ return `mailto:${HUGO&&CAP.some(([k])=>d.cap&&d.cap[k])?LEGAL+","+HUGO:LEGAL}?subject=${encodeURIComponent(`Aviso a Legal · E.V. ${String(d.ev||"").trim()||"s/n"} · ${String(d.cliente||"").trim()||"sin nombre"}`)}&body=${encodeURIComponent(L.join("\r\n"))}`}
 
 /* ===== Cotización (PDF, PPTX o XLSX) -> datos del contrato. Sin DOM: check.py lo prueba en Node ===== */
 const MESN={enero:1,febrero:2,marzo:3,abril:4,mayo:5,junio:6,julio:7,agosto:8,septiembre:9,setiembre:9,octubre:10,noviembre:11,diciembre:12};
