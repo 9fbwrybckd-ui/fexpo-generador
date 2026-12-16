@@ -868,7 +868,7 @@ $("st1").querySelector("a").setAttribute("aria-current","step");
 /* ===== cargar cotización ===== */
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 let pdfjsReady=null;
-const script=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>{e.remove();no(new Error("no se pudo cargar el lector de PDF (revise el internet)"))};document.head.appendChild(e)});
+const script=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>{e.remove();no(new Error("no se pudo cargar el lector de archivos (revise el internet)"))};document.head.appendChild(e)});
 /* los dos como <script>: con window.pdfjsWorker pdf.js trabaja en la misma página (sin Worker ni fetch de otro origen) */
 function cargarPdfjs(){return pdfjsReady||(pdfjsReady=script(PDFJS+"pdf.min.js").then(()=>script(PDFJS+"pdf.worker.min.js")).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js"}).catch(e=>{pdfjsReady=null;throw e}))}
 async function extraerPdf(buf){
