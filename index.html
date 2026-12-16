@@ -260,18 +260,18 @@ details.paste textarea{margin-top:0}
 <div class="work">
 <form id="f" autocomplete="off" novalidate>
 <h1 class="sr">Generador de contratos de FEXPOCRUZ</h1>
-<p class="intro">Llene los cinco pasos. El texto legal y el membrete ya vienen del contrato oficial; usted solo escribe los datos del caso. Lo marcado con <span class="rq">*</span> es obligatorio.</p>
-<div class="itools"><button type="button" class="lk" id="sample">Ver un ejemplo lleno</button><button type="button" class="lk" id="clear">Empezar contrato nuevo</button></div>
-<section class="sec" id="paso1" data-step="1" aria-labelledby="t1"><header class="sh"><p class="k">Paso 1 de 5</p><h2 id="t1">Elegir contrato</h2></header><p class="lead">Si ya tiene la cotización, cárguela primero. Después seleccione el contrato y la moneda.</p>
+<p class="intro">Complete los cinco pasos. El texto legal y el membrete provienen del contrato oficial; usted únicamente debe registrar los datos del caso. Los campos marcados con <span class="rq">*</span> son obligatorios.</p>
+<div class="itools"><button type="button" class="lk" id="sample">Ver un ejemplo completo</button><button type="button" class="lk" id="clear">Iniciar un nuevo contrato</button></div>
+<section class="sec" id="paso1" data-step="1" aria-labelledby="t1"><header class="sh"><p class="k">Paso 1 de 5</p><h2 id="t1">Elegir contrato</h2></header><p class="lead">Si dispone de la cotización, adjúntela en primer lugar. Posteriormente, seleccione el tipo de contrato y la moneda.</p>
 <div class="cot">
-<label class="drop" id="drop" for="cotFile"><input type="file" class="sr" id="cotFile" accept=".pdf,.pptx,.xlsx" multiple><b>Cargar cotización (PDF, PowerPoint o Excel)</b><span>Arrastre aquí el archivo o <u>seleccione</u>. Se llenan el evento, la fecha, el salón y la lista de servicios.</span></label>
-<p class="hint">El archivo se lee en su computadora y no se envía a ningún lado. Para PDF se necesita internet la primera vez (lector PDF.js).</p>
+<label class="drop" id="drop" for="cotFile"><input type="file" class="sr" id="cotFile" accept=".pdf,.pptx,.xlsx" multiple><b>Adjuntar cotización (PDF, PowerPoint o Excel)</b><span>Arrastre el archivo a este recuadro o <u>seleccione</u>. Se completarán automáticamente el evento, la fecha, el salón y la lista de servicios.</span></label>
+<p class="hint">El archivo se procesa en su equipo y no se remite a terceros. La lectura de documentos PDF requiere conexión a internet (lector PDF.js).</p>
 <p class="msg" id="cotMsg" role="status"></p><div id="cotSum" class="cotsum" hidden></div><p class="lead" style="margin:14px 0"><b>Registre los datos del cliente.</b></p>
 </div>
 <div id="modelo"><fieldset style="border:0;margin:0;padding:0"><legend class="sr">Tipo de contrato</legend><div class="tiles">
-<label class="tile"><input type="radio" name="fam" value="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V6l7-3v18M12 8h7v13M8 8h1M8 12h1M8 16h1M15 12h1M15 16h1"/></svg><b>Arrendamiento y servicios</b><small>Alquiler de un salón con servicios. Para empresa o persona natural.</small></label>
+<label class="tile"><input type="radio" name="fam" value="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V6l7-3v18M12 8h7v13M8 8h1M8 12h1M8 16h1M15 12h1M15 16h1"/></svg><b>Arrendamiento y servicios</b><small>Arrendamiento de un salón con servicios. Para empresas o personas naturales.</small></label>
 <label class="tile"><input type="radio" name="fam" value="serv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.6-3.9 3.4-6 7-6s6.4 2.1 7 6"/></svg><b>Prestación de servicios</b><small>Salón y servicios. Para persona natural o empresa.</small></label>
-<label class="tile"><input type="radio" name="fam" value="res"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 15l2.2 2.2L15.5 13"/></svg><b>Reserva de instalaciones</b><small>Separar un salón con un pago a cuenta, antes del contrato.</small></label>
+<label class="tile"><input type="radio" name="fam" value="res"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 15l2.2 2.2L15.5 13"/></svg><b>Reserva de instalaciones</b><small>Reserva de un salón mediante un pago a cuenta, previa a la firma del contrato.</small></label>
 <label class="tile"><input type="radio" name="fam" value="bingo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/><circle cx="12" cy="12" r="1.3"/></svg><b>Beneficencia</b><small>Préstamo de un pabellón para una actividad benéfica.</small></label>
 </div></fieldset>
 <div class="cur-row"><span class="lbl" id="monL">Moneda del contrato</span><div class="seg" id="seg" role="radiogroup" aria-labelledby="monL"><label><input type="radio" name="mon" value="bs"><span>Bolivianos (Bs)</span></label><label><input type="radio" name="mon" value="usd"><span>Dólares ($us)</span></label></div><span class="opc hide" id="segNote">Este contrato no lleva montos.</span></div>
@@ -279,28 +279,28 @@ details.paste textarea{margin-top:0}
 </div>
 <p class="persona" id="persona"></p>
 <div class="grid" style="margin-top:24px">
-<div class="fld s2" data-f="ev"><div class="lh"><label for="ev">Número de evento</label></div><div style="display:flex;align-items:center;gap:6px;margin-right:4px"><b style="margin-top:6px">E.V.</b><input id="ev" inputmode="numeric" placeholder="Ej.: 350" aria-describedby="h-ev e-ev" style="min-width:0;flex:1;width:auto"><b id="evY" style="margin-top:6px;white-space:nowrap"></b></div><p class="hint show" id="h-ev">Escriba solo el número. «E.V.» y el año se ponen solos.</p><p class="err" id="e-ev" hidden></p></div>
-<div class="fld s2" data-f="fFirma"><div class="lh"><label for="fFirma">Fecha de firma</label></div><input id="fFirma" aria-describedby="h-fFirma e-fFirma" type="date"><p class="hint" id="h-fFirma">El día en que se firmará el contrato.</p><p class="err" id="e-fFirma" hidden></p></div>
+<div class="fld s2" data-f="ev"><div class="lh"><label for="ev">Número de evento</label></div><div style="display:flex;align-items:center;gap:6px;margin-right:4px"><b style="margin-top:6px">E.V.</b><input id="ev" inputmode="numeric" placeholder="Ej.: 350" aria-describedby="h-ev e-ev" style="min-width:0;flex:1;width:auto"><b id="evY" style="margin-top:6px;white-space:nowrap"></b></div><p class="hint show" id="h-ev">Registre únicamente el número. «E.V.» y el año se completan automáticamente.</p><p class="err" id="e-ev" hidden></p></div>
+<div class="fld s2" data-f="fFirma"><div class="lh"><label for="fFirma">Fecha de firma</label></div><input id="fFirma" aria-describedby="h-fFirma e-fFirma" type="date"><p class="hint" id="h-fFirma">Fecha prevista para la firma del contrato.</p><p class="err" id="e-fFirma" hidden></p></div>
 </div>
 </section>
-<section class="sec" id="paso2" data-step="2" aria-labelledby="t2"><header class="sh"><p class="k">Paso 2 de 5</p><h2 id="t2">Cliente</h2></header><p class="lead">Copie los datos tal como figuran en los documentos del cliente.</p>
-<div class="cur-row" style="margin:0 0 20px"><span class="lbl" id="cliL">Cliente en FEXPOCRUZ <span class="rq" aria-hidden="true">*</span></span><div class="seg" id="cli" tabindex="-1" role="radiogroup" aria-labelledby="cliL"><label><input type="radio" name="cli" value="rec"><span>Cliente recurrente</span></label><label><input type="radio" name="cli" value="nue"><span>Cliente nuevo</span></label></div></div><div class="legalbox hide" id="ddBox" style="margin:-8px 0 20px"><b>Cliente nuevo: avisar a Legal</b><p class="hint show" style="margin:0 0 10px">Legal analiza si corresponde realizar la «Debida Diligencia».</p><button type="button" class="btn2" id="ddBtn">Avisar a Legal por correo</button></div>
+<section class="sec" id="paso2" data-step="2" aria-labelledby="t2"><header class="sh"><p class="k">Paso 2 de 5</p><h2 id="t2">Cliente</h2></header><p class="lead">Transcriba los datos conforme figuran en los documentos del cliente.</p>
+<div class="cur-row" style="margin:0 0 20px"><span class="lbl" id="cliL">Cliente en FEXPOCRUZ <span class="rq" aria-hidden="true">*</span></span><div class="seg" id="cli" tabindex="-1" role="radiogroup" aria-labelledby="cliL"><label><input type="radio" name="cli" value="rec"><span>Cliente recurrente</span></label><label><input type="radio" name="cli" value="nue"><span>Cliente nuevo</span></label></div></div><div class="legalbox hide" id="ddBox" style="margin:-8px 0 20px"><b>Cliente nuevo: corresponde informar a Legal</b><p class="hint show" style="margin:0 0 10px">Legal analiza si corresponde realizar la «Debida Diligencia».</p><button type="button" class="btn2" id="ddBtn">Informar a Legal por correo</button></div>
 <p class="err" id="e-cli" hidden style="margin:-12px 0 16px"></p>
 <div class="grid">
-<div class="s6" style="grid-column:1/-1"><label class="drop" id="genDrop" for="genFile"><input type="file" class="sr" id="genFile" accept=".pdf,image/*" multiple><b>Cargar NIT y Poder (PDF o foto)</b><span>Arrastre aquí los archivos o <u>selecciónelos</u>. Se llenan las generales de ley. Los archivos no se suben a ningún lado.</span></label><div id="genSum" class="cotsum" role="status" hidden></div></div>
+<div class="s6" style="grid-column:1/-1"><label class="drop" id="genDrop" for="genFile"><input type="file" class="sr" id="genFile" accept=".pdf,image/*" multiple><b>Adjuntar NIT y Poder (PDF o fotografía)</b><span>Arrastre los archivos a este recuadro o <u>selecciónelos</u>. Se completarán las generales de ley. Los archivos no se remiten a terceros.</span></label><div id="genSum" class="cotsum" role="status" hidden></div></div>
 <div class="fld s6" data-f="cliente"><div class="lh"><label for="cliente">Nombre del cliente</label></div><input id="cliente" placeholder="Ej.: Comercial Andina S.R.L." aria-describedby="h-cliente e-cliente"><p class="hint show" id="h-cliente">Transcribir el nombre de la empresa conforme se detalla en el NIT.</p><p class="err" id="e-cliente" hidden></p></div>
 <div class="fld s2" data-f="nit"><div class="lh"><label for="nit">NIT</label><button type="button" class="qm" aria-expanded="false" aria-controls="h-nit" aria-label="Qué es: NIT">?</button></div><input id="nit" placeholder="Ej.: 1023456027" aria-describedby="h-nit e-nit" inputmode="numeric"><p class="hint" id="h-nit"><b>NIT</b>: número de identificación tributaria. Figura en las facturas de la empresa.</p><p class="err" id="e-nit" hidden></p></div>
 <div class="fld s4" data-f="rep"><div class="lh"><label for="rep">Representante legal (quien firma)</label></div><input id="rep" placeholder="Ej.: Juan Pérez Rojas" aria-describedby="e-rep"><p class="err" id="e-rep" hidden></p></div>
-<div class="fld s2" data-f="ci"><div class="lh"><label for="ci">Carnet de identidad</label></div><input id="ci" placeholder="Ej.: 4719785 SC" aria-describedby="h-ci e-ci"><p class="hint" id="h-ci">Número de carnet y la sigla del departamento (SC, LP, CB...).</p><p class="err" id="e-ci" hidden></p></div>
+<div class="fld s2" data-f="ci"><div class="lh"><label for="ci">Cédula de identidad</label></div><input id="ci" placeholder="Ej.: 4719785 SC" aria-describedby="h-ci e-ci"><p class="hint" id="h-ci">Número de cédula de identidad y sigla del departamento (SC, LP, CB...).</p><p class="err" id="e-ci" hidden></p></div>
 <div class="fld s2" data-f="poder"><div class="lh"><label for="poder">Poder notarial Nº</label><button type="button" class="qm" aria-expanded="false" aria-controls="h-poder" aria-label="Qué es: Poder notarial Nº">?</button></div><input id="poder" placeholder="Ej.: 613/2017" aria-describedby="h-poder e-poder"><p class="hint" id="h-poder"><b>Poder notarial</b>: documento del notario que autoriza al representante a firmar por la empresa. El número y la fecha están en su primera hoja.</p><p class="err" id="e-poder" hidden></p></div>
 <div class="fld s2" data-f="fPoder"><div class="lh"><label for="fPoder">Fecha del poder</label></div><input id="fPoder" aria-describedby="e-fPoder" type="date"><p class="err" id="e-fPoder" hidden></p></div>
-<div class="fld s2" data-f="notaria"><div class="lh"><label for="notaria">Notaría Nº</label><button type="button" class="qm" aria-expanded="false" aria-controls="h-notaria" aria-label="Qué es: Notaría Nº">?</button></div><input id="notaria" placeholder="Ej.: 100" aria-describedby="h-notaria e-notaria" inputmode="numeric"><p class="hint" id="h-notaria"><b>Notaría</b>: la oficina del notario que hizo el poder. Escriba solo el número.</p><p class="err" id="e-notaria" hidden></p></div>
+<div class="fld s2" data-f="notaria"><div class="lh"><label for="notaria">Notaría Nº</label><button type="button" class="qm" aria-expanded="false" aria-controls="h-notaria" aria-label="Qué es: Notaría Nº">?</button></div><input id="notaria" placeholder="Ej.: 100" aria-describedby="h-notaria e-notaria" inputmode="numeric"><p class="hint" id="h-notaria"><b>Notaría</b>: la oficina del notario que hizo el poder. Registre únicamente el número.</p><p class="err" id="e-notaria" hidden></p></div>
 <div class="fld s4" data-f="domicilio"><div class="lh"><label for="domicilio">Dirección</label></div><input id="domicilio" placeholder="Ej.: Av. Banzer 4to anillo Nº 250" aria-describedby="e-domicilio"><p class="err" id="e-domicilio" hidden></p></div>
 <div class="fld s3" data-f="email"><div class="lh"><label for="email">Correo electrónico</label></div><input id="email" placeholder="Ej.: contacto@empresa.com" aria-describedby="e-email" type="email"><p class="err" id="e-email" hidden></p></div>
 <div class="fld s3" data-f="tel"><div class="lh"><label for="tel">Teléfono</label></div><input id="tel" placeholder="Ej.: 70012345" aria-describedby="e-tel" inputmode="tel"><p class="err" id="e-tel" hidden></p></div>
 </div>
 </section>
-<section class="sec" id="paso3" data-step="3" aria-labelledby="t3"><header class="sh"><p class="k">Paso 3 de 5</p><h2 id="t3">Evento</h2></header><p class="lead">Qué evento es, en qué salón, qué día y a qué hora.</p>
+<section class="sec" id="paso3" data-step="3" aria-labelledby="t3"><header class="sh"><p class="k">Paso 3 de 5</p><h2 id="t3">Evento</h2></header><p class="lead">Datos del evento: denominación, salón, fecha y horario.</p>
 <div class="grid">
 <div class="fld s6" data-f="evento"><div class="lh"><label for="evento">Nombre del evento</label></div><input id="evento" placeholder="Ej.: Congreso Nacional de Ingeniería 2027" aria-describedby="e-evento"><p class="err" id="e-evento" hidden></p></div>
 <div class="fld s4" data-f="lugar"><div class="lh"><label for="lugar">Salón</label></div><input id="lugar" placeholder="Ej.: Salón Sirionó" aria-describedby="e-lugar" list="salones"><p class="err" id="e-lugar" hidden></p></div>
@@ -309,54 +309,54 @@ details.paste textarea{margin-top:0}
 <div class="fld s2" data-f="fEvento"><div class="lh"><label for="fEvento">Fecha del evento</label></div><input id="fEvento" aria-describedby="e-fEvento" type="date"><p class="err" id="e-fEvento" hidden></p></div>
 <div class="fld s2" data-f="hIni"><div class="lh"><label for="hIni">Hora de inicio</label></div><input id="hIni" aria-describedby="e-hIni" type="time"><p class="err" id="e-hIni" hidden></p></div>
 <div class="fld s2" data-f="hFin"><div class="lh"><label for="hFin">Hora de fin</label></div><input id="hFin" aria-describedby="e-hFin" type="time"><p class="err" id="e-hFin" hidden></p></div>
-<div class="fld s6" data-f="horarioTxt"><div class="lh"><label for="horarioTxt">Varios días u horarios <span class="opc">(opcional)</span></label></div><input id="horarioTxt" placeholder="Ej.: 20 y 21 de agosto de 2027, de 08:00 a 18:00 hrs." aria-describedby="h-horarioTxt e-horarioTxt"><p class="hint" id="h-horarioTxt">Si llena esto, reemplaza la fecha y las horas de arriba en el Anexo A.</p><p class="err" id="e-horarioTxt" hidden></p></div>
-<fieldset class="cap s6" id="cap" style="grid-column:1/-1"><legend class="sub" style="margin:8px 0 4px">Identificar capacidad</legend><p class="hint show" style="margin:0 0 6px">Marque lo que corresponda. Si marca alguna, hay que informar a Legal (se le avisa en el paso 5). No aparece en el contrato. Sirve para revisar si corresponde pedir permisos o autorizaciones a la Administración Pública.</p>
+<div class="fld s6" data-f="horarioTxt"><div class="lh"><label for="horarioTxt">Varios días u horarios <span class="opc">(opcional)</span></label></div><input id="horarioTxt" placeholder="Ej.: 20 y 21 de agosto de 2027, de 08:00 a 18:00 hrs." aria-describedby="h-horarioTxt e-horarioTxt"><p class="hint" id="h-horarioTxt">Si completa este campo, sustituirá la fecha y el horario anteriores en el Anexo A.</p><p class="err" id="e-horarioTxt" hidden></p></div>
+<fieldset class="cap s6" id="cap" style="grid-column:1/-1"><legend class="sub" style="margin:8px 0 4px">Identificar capacidad</legend><p class="hint show" style="margin:0 0 6px">Seleccione las opciones que correspondan. En caso de seleccionar alguna, deberá informarse a Legal (paso 5). Esta información no figura en el contrato; permite verificar si corresponde tramitar permisos o autorizaciones ante la Administración Pública.</p>
 <label class="chk"><input type="checkbox" id="capAlc"><span>Se consumen bebidas alcohólicas</span></label><label class="chk"><input type="checkbox" id="capMus"><span>Se tendrá presentación musical</span></label><label class="chk"><input type="checkbox" id="capMas"><span>Es un evento masivo (festival, concierto, etc.)</span></label><label class="chk"><input type="checkbox" id="capEnt"><span>Se venden entradas al público</span></label></fieldset>
 <div class="fld s6" data-f="montaje"><div class="lh"><label for="montaje">Montaje y desmontaje <span class="opc">(opcional)</span></label></div><input id="montaje" placeholder="Ej.: montaje el 19 de agosto desde las 14:00" aria-describedby="e-montaje"><p class="err" id="e-montaje" hidden></p></div>
 </div>
 </section>
-<section class="sec" id="paso4" data-step="4" aria-labelledby="t4"><header class="sh"><p class="k">Paso 4 de 5</p><h2 id="t4">Servicios y pago</h2></header><p class="lead">Lo que el cliente contrata, cuánto cuesta y hasta cuándo paga. Puede escribir las filas a mano o cargar la cotización (PDF, PowerPoint o Excel) en el <a href="#paso1">paso 1</a>.</p>
+<section class="sec" id="paso4" data-step="4" aria-labelledby="t4"><header class="sh"><p class="k">Paso 4 de 5</p><h2 id="t4">Servicios y pago</h2></header><p class="lead">Servicios contratados, precios y plazo de pago. Puede registrar las filas manualmente o adjuntar la cotización (PDF, PowerPoint o Excel) en el <a href="#paso1">paso 1</a>.</p>
 <fieldset data-f="anexo" style="border:0;margin:0;padding:0"><legend class="sub" style="margin-top:0">Servicios contratados (Anexo A) <button type="button" class="qm" style="margin-left:6px;vertical-align:1px" aria-expanded="false" aria-controls="h-anexo" aria-label="Qué es el Anexo A">?</button></legend>
-<p class="hint" id="h-anexo"><b>Anexo A</b>: la lista de lo que el cliente contrata (salón, comida, bebidas, mobiliario) con sus precios. Copie los datos de la cotización. Para un descuento escriba el precio en negativo (-500); si algo va sin costo, deje el precio vacío.</p>
+<p class="hint" id="h-anexo"><b>Anexo A</b>: detalle de los servicios contratados (salón, alimentación, bebidas y mobiliario) con sus precios. Transcriba los datos de la cotización. Para un descuento, registre el precio en negativo (-500); si un ítem no tiene costo, deje el precio vacío.</p>
 <table class="items"><thead><tr><th style="width:21%">Categoría</th><th>Descripción</th><th style="width:12%;text-align:right">Cant.</th><th style="width:16%;text-align:right">P. unit. <span class="cur"></span></th><th style="width:15%;text-align:right">Total</th><th style="width:44px"><span class="sr">Quitar</span></th></tr></thead><tbody id="rows"></tbody></table>
 <datalist id="cats"><option>Ambientes &amp; Salones</option><option>Cartilla de Bebidas</option><option>Menú de Alimentación</option><option>Mobiliario</option><option>Personal</option><option>Conectividad y Redes</option><option>Sobodaycom</option><option>Personalizados</option></datalist>
 <p class="err" id="e-anexo" hidden></p>
 <div class="row-tools"><button type="button" class="lk" id="add">+ Agregar fila</button>
 <details class="paste"><summary>Pegar desde Excel</summary>
-<p class="hint show">Copie en Excel las columnas Categoría, Descripción, Cantidad y Precio unitario (o solo las tres últimas) y péguelas aquí. Una fila con un solo texto se toma como categoría.</p>
+<p class="hint show">Copie en Excel las columnas Categoría, Descripción, Cantidad y Precio unitario (o únicamente las tres últimas) y péguelas en este recuadro. Una fila con un solo texto se considerará una categoría.</p>
 <textarea id="paste" rows="4" aria-label="Filas copiadas de Excel"></textarea>
 <div class="row-tools"><button type="button" class="btn2" id="doPaste">Agregar filas pegadas</button></div>
 </details></div>
 <div class="sum"><span>Total del Anexo</span><span id="total"></span></div>
 </fieldset>
 <fieldset data-f="pago" style="border:0;margin:0;padding:0"><legend class="sub">Pago y garantía</legend><div class="grid">
-<div class="fld s2" data-f="monto"><div class="lh"><label for="monto">Monto de la reserva (<span class="cur"></span>)</label></div><input id="monto" placeholder="Ej.: 5000" aria-describedby="h-monto e-monto" inputmode="decimal"><p class="hint" id="h-monto">Lo que el cliente paga ahora para separar el salón. Escriba solo el número.</p><p class="err" id="e-monto" hidden></p></div>
+<div class="fld s2" data-f="monto"><div class="lh"><label for="monto">Monto de la reserva (<span class="cur"></span>)</label></div><input id="monto" placeholder="Ej.: 5000" aria-describedby="h-monto e-monto" inputmode="decimal"><p class="hint" id="h-monto">Importe que el cliente abona para reservar el salón. Registre únicamente el número.</p><p class="err" id="e-monto" hidden></p></div>
 <div class="fld s2" data-f="cot"><div class="lh"><label for="cot">Cotización Nº</label></div><input id="cot" placeholder="Ej.: C-245" aria-describedby="e-cot"><p class="err" id="e-cot" hidden></p></div>
 <div class="fld s2" data-f="fCot"><div class="lh"><label for="fCot">Fecha de la cotización</label></div><input id="fCot" aria-describedby="e-fCot" type="date"><p class="err" id="e-fCot" hidden></p></div>
-<div class="fld s3" data-f="fPago"><div class="lh"><label for="fPago">Pagar todo hasta</label></div><input id="fPago" aria-describedby="h-fPago e-fPago" type="date"><p class="hint" id="h-fPago">El último día en que el cliente debe haber pagado el total.</p><p class="err" id="e-fPago" hidden></p></div>
-<div class="fld s3" data-f="garantia"><div class="lh"><label for="garantia">Garantía (Bs)</label><button type="button" class="qm" aria-expanded="false" aria-controls="h-garantia" aria-label="Qué es: Garantía (Bs)">?</button></div><input id="garantia" placeholder="Ej.: 3000" aria-describedby="h-garantia e-garantia" inputmode="decimal"><p class="hint" id="h-garantia"><b>Garantía</b>: dinero que el cliente deja como respaldo. Se devuelve después del evento si no hubo daños.</p><p class="err" id="e-garantia" hidden></p></div>
+<div class="fld s3" data-f="fPago"><div class="lh"><label for="fPago">Fecha límite de pago total</label></div><input id="fPago" aria-describedby="h-fPago e-fPago" type="date"><p class="hint" id="h-fPago">Último día en que el cliente deberá haber cancelado la totalidad.</p><p class="err" id="e-fPago" hidden></p></div>
+<div class="fld s3" data-f="garantia"><div class="lh"><label for="garantia">Garantía (Bs)</label><button type="button" class="qm" aria-expanded="false" aria-controls="h-garantia" aria-label="Qué es: Garantía (Bs)">?</button></div><input id="garantia" placeholder="Ej.: 3000" aria-describedby="h-garantia e-garantia" inputmode="decimal"><p class="hint" id="h-garantia"><b>Garantía</b>: importe que el cliente entrega como respaldo; se devuelve con posterioridad al evento si no se registran daños.</p><p class="err" id="e-garantia" hidden></p></div>
 <div class="fld s6" data-f="crono"><div class="lh"><label for="crono">Cronograma de pagos <span class="opc">(opcional)</span></label></div><textarea id="crono" rows="2" placeholder="Ej.: 50% a la firma y 50% hasta el 15 de julio de 2027" aria-describedby="h-crono e-crono"></textarea><p class="hint" id="h-crono">Se agrega al final del punto 4.1 del contrato.</p><p class="err" id="e-crono" hidden></p></div>
-<div class="fld s6" data-f="esp"><div class="lh"><label for="esp">Condiciones específicas <span class="opc">(opcional)</span></label></div><textarea id="esp" rows="2" aria-describedby="h-esp e-esp"></textarea><p class="hint" id="h-esp">Solo lo acordado para este evento. Se agrega al Anexo A, no a las cláusulas generales. Si la llena, Legal debe revisar el contrato antes de la firma.</p><p class="err" id="e-esp" hidden></p></div>
+<div class="fld s6" data-f="esp"><div class="lh"><label for="esp">Condiciones específicas <span class="opc">(opcional)</span></label></div><textarea id="esp" rows="2" aria-describedby="h-esp e-esp"></textarea><p class="hint" id="h-esp">Únicamente lo acordado para este evento. Se agrega al Anexo A, no a las cláusulas generales. En caso de completarlo, Legal deberá revisar el contrato antes de la firma.</p><p class="err" id="e-esp" hidden></p></div>
 </div></fieldset>
-<p class="note hide" id="noPago">Este contrato no lleva lista de servicios ni pagos. Pase al paso 5.</p>
+<p class="note hide" id="noPago">Este contrato no incluye lista de servicios ni pagos. Continúe con el paso 5.</p>
 </section>
-<section class="sec" id="paso5" data-step="5" aria-labelledby="t5"><header class="sh"><p class="k">Paso 5 de 5</p><h2 id="t5">Revisar y descargar</h2></header><p class="lead">Revise la lista y descargue el Word con el botón rojo de abajo.</p>
+<section class="sec" id="paso5" data-step="5" aria-labelledby="t5"><header class="sh"><p class="k">Paso 5 de 5</p><h2 id="t5">Revisar y descargar</h2></header><p class="lead">Revise el detalle y descargue el documento Word mediante el botón rojo ubicado en la parte inferior.</p>
 <p class="note" style="margin:0 0 14px">Las condiciones generales del contrato no se pueden modificar.</p>
 <div class="todo" id="todo" aria-live="polite"></div>
 <div class="alerts" id="alerts"></div>
-<div class="legalbox hide" id="legalBox" role="region" aria-labelledby="legalT"><b id="legalT">Hay que informar a Legal</b><ul id="legalWhy"></ul><button type="button" class="btn2" id="legalBtn">Avisar a Legal por correo</button><p class="hint show" id="legalHint">Se abre su programa de correo con el mensaje listo para slino@fexpocruz.com.bo. Usted lo revisa y lo envía. El contrato queda en <b style="display:inline;font-size:inherit">stand by</b> hasta la confirmación de Legal.</p></div>
+<div class="legalbox hide" id="legalBox" role="region" aria-labelledby="legalT"><b id="legalT">Corresponde informar a Legal</b><ul id="legalWhy"></ul><button type="button" class="btn2" id="legalBtn">Informar a Legal por correo</button><p class="hint show" id="legalHint">Se abrirá su programa de correo con el mensaje redactado para slino@fexpocruz.com.bo. Usted deberá revisarlo y enviarlo. El contrato permanecerá en <b style="display:inline;font-size:inherit">stand by</b> hasta la confirmación de Legal.</p></div>
 <button type="button" class="btn2 ver" id="verBtn" aria-expanded="false" aria-controls="paper">Ver contrato</button>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px"><button type="button" class="btn2" id="copy">Copiar texto</button></div>
 <p class="msg" id="msg" role="status"></p>
 <details class="fixed" id="fijos"><summary>Datos fijos de FEXPOCRUZ (no se editan)<span class="sub2" id="kdCount"></span></summary>
-<p class="lead2">Ya vienen escritos en el contrato oficial. Están aquí solo para consulta; las notas son para el área legal.</p>
+<p class="lead2">Datos incluidos en el contrato oficial. Se muestran únicamente para consulta; las notas están dirigidas al área legal.</p>
 <table class="kd"><tbody id="params"></tbody></table></details>
 </section>
 </form>
-<div class="bar"><div class="amt"><span id="chipTotal"></span><span id="letras"></span><a href="#legalBox" id="legalRem" class="hide">Falta avisar a Legal</a></div><a href="#paso5" id="chipEstado">-</a><button type="button" class="dl" id="dl">Descargar Word</button></div>
+<div class="bar"><div class="amt"><span id="chipTotal"></span><span id="letras"></span><a href="#legalBox" id="legalRem" class="hide">Pendiente de informar a Legal</a></div><a href="#paso5" id="chipEstado">-</a><button type="button" class="dl" id="dl">Descargar Word</button></div>
 </div>
 <aside id="right" aria-label="Vista previa del contrato">
-  <div class="paper" id="paper"><div class="pv-h"><b id="pvName">Vista previa</b><span>Lo marcado en <mark>amarillo</mark> falta llenar</span></div><div class="sheet" id="sheet"><div class="doc" id="doc"></div></div></div>
+  <div class="paper" id="paper"><div class="pv-h"><b id="pvName">Vista previa</b><span>Lo marcado en <mark>amarillo</mark> pendiente de completar</span></div><div class="sheet" id="sheet"><div class="doc" id="doc"></div></div></div>
 </aside>
 </div>
 
@@ -490,16 +490,16 @@ function checks(m,d,items,labels){
  if(used("fFirma")&&used("fEvento")&&d.fFirma>d.fEvento)add("e","La firma queda después del evento","La fecha de firma debe ser anterior a la fecha del evento.","fFirma");
  if(used("fPoder")&&used("fFirma")&&d.fPoder>d.fFirma)add("e","El poder es posterior a la firma","Revise la fecha del poder notarial: debe ser anterior a la firma.","fPoder");
  if(used("fPago")&&used("fEvento")){
-  if(d.fPago>d.fEvento)add("w","El pago vence después del evento","Eso es dar crédito al cliente: necesita aprobación de Gerencia antes de firmar.","fPago");
-  else if(k==="arr"&&day(d.fPago,d.fEvento)<30)add("w","El pago vence a menos de 30 días del evento","El contrato de arrendamiento pide que el cliente pague todo al menos 30 días antes del evento.","fPago");
+  if(d.fPago>d.fEvento)add("w","El pago vence después del evento","Esto constituye un otorgamiento de crédito al cliente y requiere la aprobación de Gerencia antes de la firma.","fPago");
+  else if(k==="arr"&&day(d.fPago,d.fEvento)<30)add("w","El pago vence a menos de 30 días del evento","El contrato de arrendamiento exige que el cliente cancele la totalidad al menos 30 días antes del evento.","fPago");
  }
- if(used("esp")&&d.esp.trim())add("w","Hay una condición especial","Envíe el contrato a Legal para que la revise antes de la firma.","esp");
+ if(used("esp")&&d.esp.trim())add("w","Hay una condición especial","Remita el contrato a Legal para su revisión antes de la firma.","esp");
  if(used("fFirma")&&used("fEvento")){const n=day(d.fFirma,d.fEvento);
   if(k==="res"&&n>=0&&n<180)add("w","Faltan menos de 180 días para el evento",`El acuerdo de reserva dice que el contrato se firma 180 días antes del evento; faltan ${n} días.`);
   else if((k==="arr"||k==="serv")&&n>=0&&n<30)add("i",`Faltan ${n} días para el evento`,"Ya pasó el plazo de 30 días que el contrato da para pedir cambios al evento.")}
  if(k==="arr"&&T>0){
-  if(m==="arr_bs"&&T>=50000)add("i","El cliente debe pagar por banco","Como el total es de Bs 50.000 o más, el pago tiene que ser por depósito o transferencia, no en efectivo (bancarización).");
-  if(m==="arr_usd")add("i","Revise si el pago debe ser por banco","Si el total, al tipo de cambio del día, llega a Bs 50.000 o más, el pago tiene que ser por depósito o transferencia (bancarización).")}
+  if(m==="arr_bs"&&T>=50000)add("i","El pago debe realizarse por vía bancaria","Dado que el total es igual o superior a Bs 50.000, el pago deberá realizarse por depósito o transferencia, no en efectivo (bancarización).");
+  if(m==="arr_usd")add("i","Revise si el pago debe ser por banco","Si el total, al tipo de cambio del día, llega a Bs 50.000 o más, el pago deberá realizarse por depósito o transferencia (bancarización).")}
  return out}
 
 
@@ -539,15 +539,15 @@ function legalReasons(d){const r=CAP.filter(([k])=>d.cap&&d.cap[k]).map(x=>x[1])
 const ASK=["cliente","nit","rep","ci","poder","fPoder","notaria","domicilio","email","tel"];
 const wa=t=>{t=String(t||"").replace(/\D/g,"");return t.length===8?"591"+t:t};
 function askBtns(missing,d,labels){const f=missing.filter(x=>ASK.includes(x));if(!f.length)return"";
- const msg=`Buenos días. Para preparar su contrato con FEXPOCRUZ${d.ev?` (EV ${d.ev})`:""} necesitamos que nos envíe los siguientes datos:\n`+f.map(x=>"- "+(labels[x]||x)).join("\n")+"\nMuchas gracias.";
- return `<p class="gh">Pedir al cliente los datos que faltan</p><p><a class="btn2" target="_blank" rel="noopener" href="https://wa.me/${wa(d.tel)}?text=${encodeURIComponent(msg)}">Por WhatsApp</a> <a class="btn2" href="mailto:${encodeURIComponent(d.email||"")}?subject=${encodeURIComponent("Datos para su contrato con FEXPOCRUZ")}&body=${encodeURIComponent(msg)}">Por correo</a></p>`}
+ const msg=`Estimado cliente: con el fin de elaborar su contrato con FEXPOCRUZ${d.ev?` (EV ${d.ev})`:""} le solicitamos remitirnos los siguientes datos:\n`+f.map(x=>"- "+(labels[x]||x)).join("\n")+"\nAgradecemos su atención. Saludos cordiales.";
+ return `<p class="gh">Solicitar al cliente los datos pendientes</p><p><a class="btn2" target="_blank" rel="noopener" href="https://wa.me/${wa(d.tel)}?text=${encodeURIComponent(msg)}">Por WhatsApp</a> <a class="btn2" href="mailto:${encodeURIComponent(d.email||"")}?subject=${encodeURIComponent("Datos para su contrato con FEXPOCRUZ")}&body=${encodeURIComponent(msg)}">Por correo</a></p>`}
 function legalMail(m,d,items){
- const t=k=>String(d[k]??"").trim()||"(sin llenar)",j=emp(m,d),F=fields(m,d);
+ const t=k=>String(d[k]??"").trim()||"(pendiente)",j=emp(m,d),F=fields(m,d);
  const tot=F.includes("anexo")?money(total(items),cur(m)):F.includes("monto")&&num(d.monto)>0?money(num(d.monto),cur(m))+" (reserva)":"no aplica";
- const L=["Aviso a Legal desde el generador de contratos.","",`Contrato: ${MODELS[m].n}`,`Evento: E.V. ${t("ev")}${t("ev").includes("/")?"":"/"+(String(d.fFirma||d.fEvento||"").slice(0,4)||new Date().getFullYear())} · ${t("evento")}`,`Salón: ${t("lugar")}`,`Fecha del evento: ${d.fEvento?longDate(d.fEvento):"(sin llenar)"}`,
+ const L=["Estimados: por medio del presente se informa lo siguiente desde el generador de contratos.","",`Contrato: ${MODELS[m].n}`,`Evento: E.V. ${t("ev")}${t("ev").includes("/")?"":"/"+(String(d.fFirma||d.fEvento||"").slice(0,4)||new Date().getFullYear())} · ${t("evento")}`,`Salón: ${t("lugar")}`,`Fecha del evento: ${d.fEvento?longDate(d.fEvento):"(pendiente)"}`,
   `Cliente: ${t("cliente")} (${d.cli==="nue"?"cliente nuevo":d.cli==="rec"?"cliente recurrente":"sin indicar"})`,
   j?`NIT: ${t("nit")} · Representante: ${t("rep")} · C.I.: ${t("ci")}`:`C.I.: ${t("ci")}`,
-  ...(j?[`Poder notarial Nº ${t("poder")} del ${d.fPoder?longDate(d.fPoder):"(sin llenar)"} · Notaría Nº ${t("notaria")}`]:[`Domicilio: ${t("domicilio")}`]),`Correo: ${t("email")}${String(d.tel||"").trim()?" · Teléfono: "+t("tel"):""}`,`Total: ${tot}`,"","Motivo del aviso:",...(legalReasons(d).length?legalReasons(d):["Revisar los datos generales del cliente"]).map(x=>"- "+x)];
+  ...(j?[`Poder notarial Nº ${t("poder")} del ${d.fPoder?longDate(d.fPoder):"(pendiente)"} · Notaría Nº ${t("notaria")}`]:[`Domicilio: ${t("domicilio")}`]),`Correo: ${t("email")}${String(d.tel||"").trim()?" · Teléfono: "+t("tel"):""}`,`Total: ${tot}`,"","Motivo del aviso:",...(legalReasons(d).length?legalReasons(d):["Revisión de las generales de ley del cliente"]).map(x=>"- "+x)];
  return `mailto:${HUGO&&CAP.some(([k])=>d.cap&&d.cap[k])?LEGAL+","+HUGO:LEGAL}?subject=${encodeURIComponent(`Aviso a Legal · E.V. ${String(d.ev||"").trim()||"s/n"} · ${String(d.cliente||"").trim()||"sin nombre"}`)}&body=${encodeURIComponent(L.join("\r\n"))}`}
 
 /* ===== Cotización (PDF, PPTX o XLSX) -> datos del contrato. Sin DOM: check.py lo prueba en Node ===== */
@@ -769,9 +769,9 @@ function render(){
  $("noPago").classList.toggle("hide",F.includes("anexo")||F.includes("pago"));
  labels={};
  document.querySelectorAll(".fld[data-f]").forEach(w=>{const id=w.dataset.f,l=w.querySelector("label"),t=l.firstChild;
-  if(id==="cliente"){t.textContent=J?"Nombre de la empresa (como figura en su NIT)":"Nombre completo del cliente (como figura en su carnet)";$(id).placeholder=J?"Ej.: Comercial Andina S.R.L.":"Ej.: María Fernández Suárez"}
+  if(id==="cliente"){t.textContent=J?"Nombre de la empresa (como figura en su NIT)":"Nombre completo del cliente (conforme figura en su cédula de identidad)";$(id).placeholder=J?"Ej.: Comercial Andina S.R.L.":"Ej.: María Fernández Suárez"}
   if(id==="lugar"){t.textContent=LUGAR[k];$(id).placeholder=LUGAR_PH[k]}
-  if(id==="ci")t.textContent=J?"C.I. del representante":"Carnet de identidad";
+  if(id==="ci")t.textContent=J?"C.I. del representante":"Cédula de identidad";
   if(id==="domicilio")t.textContent=J?"Dirección de la empresa":"Dirección del cliente";
   labels[id]=t.textContent.trim();
   l.querySelector(".rq")?.remove();
@@ -779,7 +779,7 @@ function render(){
  labels.anexo="Lista de servicios (Anexo A)";labels.cli="Cliente recurrente o nuevo";
  $("tipoRow").classList.toggle("hide",!MODELS[m].p);$("persona").classList.toggle("hide",!!MODELS[m].p);$("h-cliente").classList.toggle("hide",!J);
  if(MODELS[m].p)document.querySelector(`input[name=tipo][value="${d.tipo}"]`).checked=true;
- $("persona").textContent="Este contrato es solo para personas (con nombre y carnet), no para empresas.";
+ $("persona").textContent="Este contrato es solo para personas (con nombre y cédula de identidad), no para empresas.";
  document.querySelectorAll(".cur").forEach(e=>e.textContent=cur(m));
  const T=total(items),al=checks(m,d,items,labels),err=al.filter(a=>a.c==="e").length,hasA=F.includes("anexo");
  $("rows").querySelectorAll("tr").forEach((tr,i)=>tr.querySelector(".tot").textContent=shown(items[i]));
@@ -795,7 +795,7 @@ function render(){
  const lh=letterhead(m);$("sheet").style.setProperty("--lh",lh?`url(${lh})`:"none");
  /* errores junto a cada dato: solo si ya lo tocó o intentó descargar */
  const missAll=(al.find(a=>a.miss)||{miss:[]}).miss,fieldErr={};
- missAll.forEach(f=>fieldErr[f]="Falta este dato.");
+ missAll.forEach(f=>fieldErr[f]="Este dato es obligatorio.");
  al.filter(a=>a.c==="e"&&a.f).forEach(a=>fieldErr[a.f]=a.t);
  [...IDS,"cli","anexo"].forEach(id=>setErr(id,(id==="cli"||F.includes(id))&&(showAll||touched.has(id))?fieldErr[id]:""));
  /* lista de lo que falta */
@@ -804,7 +804,7 @@ function render(){
  const order=[...IDS,"cli","anexo"].sort((a,b)=>stepOf(a)-stepOf(b));missing.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
  $("todo").className="todo "+(missing.length?"miss":"ok");
  const byStep=[1,2,3,4].map(s=>[s,missing.filter(f=>stepOf(f)===s)]).filter(x=>x[1].length);
- $("todo").innerHTML=missing.length?`<b>Falta completar o corregir (${missing.length})</b>`+byStep.map(([s,fs])=>`<p class="gh">Paso ${s}: ${STEP_NAME[s]}</p><ul>${fs.map(f=>`<li><a href="#${f==="anexo"?"rows":f}" data-go="${f}">${esc(labels[f]||f)}</a></li>`).join("")}</ul>`).join("")+askBtns(missing,d,labels):"<b>Todo completo</b>Ya puede descargar el contrato.";
+ $("todo").innerHTML=missing.length?`<b>Falta completar o corregir (${missing.length})</b>`+byStep.map(([s,fs])=>`<p class="gh">Paso ${s}: ${STEP_NAME[s]}</p><ul>${fs.map(f=>`<li><a href="#${f==="anexo"?"rows":f}" data-go="${f}">${esc(labels[f]||f)}</a></li>`).join("")}</ul>`).join("")+askBtns(missing,d,labels):"<b>Todo completo</b>Puede proceder a descargar el contrato.";
  $("alerts").innerHTML=al.filter(a=>!a.miss&&!(a.c==="e"&&a.f)).map(a=>`<div class="al ${a.c}"><b>${esc(a.b)}</b>${esc(a.t)}</div>`).join("");
  /* pasos completos */
  const noP=!F.includes("anexo")&&!F.includes("pago");
@@ -835,7 +835,7 @@ async function enviarAviso(m,d){
  try{const j=await(await fetch(AVISO_URL,{method:"POST",body})).json();if(j.ok){enviados.add(body);avisado=legalReasons(d).join("|");render();return true}}catch(e){}
  return false}
 async function informarLegal(){const d=data();
- if(AVISO_URL){say("Enviando a Legal…");if(await enviarAviso(model(),d))return say("Aviso enviado a Legal.");say("No se pudo enviar solo. Se abre el correo para enviarlo a mano.")}
+ if(AVISO_URL){say("Enviando a Legal…");if(await enviarAviso(model(),d))return say("Aviso enviado a Legal.");say("No fue posible el envío automático. Se abrirá el correo para su envío manual.")}
  avisado=legalReasons(d).join("|");render();location.href=legalMail(model(),d,items)}
 ["legalBtn","ddBtn"].forEach(id=>$(id).addEventListener("click",informarLegal));
 $("genSum").addEventListener("click",e=>{if(e.target.closest("[data-legal]"))informarLegal()});
@@ -844,8 +844,8 @@ $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if
 $("add").addEventListener("click",()=>{const last=items[items.length-1];items.push({cat:last?last.cat:"",desc:"",qty:1,pu:""});drawRows();render();$("rows").querySelectorAll("tr:last-child input")[1].focus()});
 $("doPaste").addEventListener("click",()=>{const r=parsePaste($("paste").value,items.length?items[items.length-1].cat:"");
  items=items.filter(it=>it.desc||it.pu!=="").concat(r.out);if(!r.bad)$("paste").value="";drawRows();render();say(r.out.length+" filas agregadas."+(r.bad?` ${r.bad} no se entendieron (revise los números).`:""))});
-$("sample").addEventListener("click",()=>{if(!confirm("Se reemplaza lo escrito por datos de ejemplo (ficticios). ¿Continuar?"))return;const s=sample(model(),data().tipo);setData(s.d);setLegal(s.d);avisado="";items=s.items;drawRows();render();say("Ejemplo cargado con datos ficticios.")});
-$("clear").addEventListener("click",()=>{if(!confirm("Se borran los datos escritos. ¿Continuar?"))return;setData({});setLegal({});avisado="";Object.assign(tipos,TIPOS);items=blank();$("cotSum").hidden=true;$("genSum").hidden=true;$("cotMsg").textContent="";touched.clear();showAll=false;drawRows();render();say("Formulario en blanco.");$("paso1").scrollIntoView()});
+$("sample").addEventListener("click",()=>{if(!confirm("La información registrada se reemplazará por datos de ejemplo (ficticios). ¿Desea continuar?"))return;const s=sample(model(),data().tipo);setData(s.d);setLegal(s.d);avisado="";items=s.items;drawRows();render();say("Ejemplo cargado con datos ficticios.")});
+$("clear").addEventListener("click",()=>{if(!confirm("Se eliminarán los datos registrados. ¿Desea continuar?"))return;setData({});setLegal({});avisado="";Object.assign(tipos,TIPOS);items=blank();$("cotSum").hidden=true;$("genSum").hidden=true;$("cotMsg").textContent="";touched.clear();showAll=false;drawRows();render();say("Formulario en blanco.");$("paso1").scrollIntoView()});
 $("todo").addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();const f=a.dataset.go,el=f==="anexo"?$("rows").querySelector("input")||$("add"):$(f);el.scrollIntoView({block:"center"});el.focus({preventScroll:true})});
 document.addEventListener("click",e=>{const q=e.target.closest(".qm");if(!q)return;e.preventDefault();const h=$(q.getAttribute("aria-controls")),o=!h.classList.contains("show");h.classList.toggle("show",o);q.setAttribute("aria-expanded",o)});
 $("verBtn").addEventListener("click",()=>{const o=$("paper").classList.toggle("open");$("verBtn").setAttribute("aria-expanded",o);$("verBtn").textContent=o?"Ocultar contrato":"Ver contrato"});
@@ -853,7 +853,7 @@ $("copy").addEventListener("click",async()=>{const t=[...$("doc").children].map(
  try{await navigator.clipboard.writeText(t);say("Texto copiado.")}catch(e){say("No se pudo copiar.")}});
 $("dl").addEventListener("click",async()=>{
  const m=model(),d=data();showAll=true;
- if(render()){say("Todavía faltan datos: complete lo que está marcado en rojo.");$("paso5").scrollIntoView({block:"start"});const a=$("todo").querySelector("[data-go]");if(a)a.focus({preventScroll:true});return}
+ if(render()){say("Quedan datos pendientes: complete los campos señalados en rojo.");$("paso5").scrollIntoView({block:"start"});const a=$("todo").querySelector("[data-go]");if(a)a.focus({preventScroll:true});return}
  const name=[MODELS[m].file,MODELS[m].f.includes("ev")?d.ev:"",d.cliente].join(" ").replace(/[^\p{L}\p{N} ._-]/gu," ").replace(/\s+/g," ").trim().slice(0,120)+".docx";
  try{say("Generando…");const blob=new Blob([docx(m,d,items)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
   if(dlNS)await dlNS.save({filename:name,data:blob});
@@ -868,7 +868,7 @@ $("st1").querySelector("a").setAttribute("aria-current","step");
 /* ===== cargar cotización ===== */
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 let pdfjsReady=null;
-const script=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>{e.remove();no(new Error("no se pudo cargar el lector de archivos (revise el internet)"))};document.head.appendChild(e)});
+const script=src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>{e.remove();no(new Error("no se pudo cargar el lector de archivos (verifique su conexión a internet)"))};document.head.appendChild(e)});
 /* los dos como <script>: con window.pdfjsWorker pdf.js trabaja en la misma página (sin Worker ni fetch de otro origen) */
 function cargarPdfjs(){return pdfjsReady||(pdfjsReady=script(PDFJS+"pdf.min.js").then(()=>script(PDFJS+"pdf.worker.min.js")).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js"}).catch(e=>{pdfjsReady=null;throw e}))}
 async function extraerPdf(buf){
@@ -884,15 +884,15 @@ async function cargarCotizacion(file){
  if(!file)return;
  const msg=t=>$("cotMsg").textContent=t,ext=(file.name.match(/\.(\w+)$/)||[])[1]?.toLowerCase();
  $("cotSum").hidden=true;
- if(ext==="xls"||ext==="ppt")return msg("Ese es un formato antiguo. Ábralo y use «Guardar como» ."+ext+"x.");
- if(!["pdf","pptx","xlsx"].includes(ext))return msg("Suba la cotización en PDF, PowerPoint (.pptx) o Excel (.xlsx).");
+ if(ext==="xls"||ext==="ppt")return msg("El archivo tiene un formato antiguo. Ábralo y utilice la opción «Guardar como» ."+ext+"x.");
+ if(!["pdf","pptx","xlsx"].includes(ext))return msg("Adjunte la cotización en formato PDF, PowerPoint (.pptx) o Excel (.xlsx).");
  if(file.size>4e7)return msg("El archivo pesa más de 40 MB. Use el PDF o el Excel de la cotización.");
  msg("Leyendo "+file.name+"…");
  let r;
  try{const buf=await file.arrayBuffer();r=ext==="pdf"?parseCotizacion(await extraerPdf(buf)):ext==="pptx"?await parsePptx(buf):await parseXlsx(buf)}
  catch(e){return msg("No se pudo leer el archivo: "+(e&&e.message||"error")+".")}
- if(!r.ok&&!r.EVENTO)return msg("No reconocí una cotización en ese archivo. "+r.warnings.join(" ")+" Puede pegar las filas desde Excel en el paso 4.");
- const had=rows(items).length>0,replace=r.ok&&(!had||confirm(`Ya hay ${rows(items).length} servicios en la lista. ¿Reemplazarlos por los ${r.items.length} de este archivo?`));
+ if(!r.ok&&!r.EVENTO)return msg("No se identificó una cotización en el archivo. "+r.warnings.join(" ")+" Puede pegar las filas desde Excel en el paso 4.");
+ const had=rows(items).length>0,replace=r.ok&&(!had||confirm(`Ya hay ${rows(items).length} servicios en la lista. ¿Desea reemplazarlos por los ${r.items.length} de este archivo?`));
  const [fam,mon]=[pick("fam")||"arr",pick("mon")||"bs"];
  /* el contrato solo se sugiere cuando la lista era nueva; reserva y bingo se respetan si ya estaban elegidos */
  if(replace&&!had&&fam!=="bingo")setModel((fam==="res"?"res":r.fam)+"_"+(r.moneda||mon));
@@ -907,17 +907,17 @@ function cotResumen(name,r,replace,got,kept){
  const shownGot=got.filter(k=>F.includes(k)).map(k=>`${COTL[k]}: <b>${esc($(k).type==="date"?longDate($(k).value):$(k).value)}</b>`);
  if(replace&&F.includes("anexo"))shownGot.push(`Lista de servicios: <b>${r.items.length} filas</b>, total <b>${esc(money(total(items),c))}</b>`);
  const miss=((checks(m,data(),items,labels).find(a=>a.miss))||{miss:[]}).miss;
- let h=`<b>Leí «${esc(name)}»</b><h3>Se llenó solo</h3>${shownGot.length?li(shownGot):"<p>Nada nuevo.</p>"}`;
- if(!r.EVENTO&&!r.FECHA)h+=`<p class="note">Este archivo solo trae la lista de servicios. Los datos del evento se escriben a mano o se cargan desde el PDF o PowerPoint de la cotización.</p>`;
+ let h=`<b>Documento leído: «${esc(name)}»</b><h3>Completado automáticamente</h3>${shownGot.length?li(shownGot):"<p>Nada nuevo.</p>"}`;
+ if(!r.EVENTO&&!r.FECHA)h+=`<p class="note">Este archivo solo trae la lista de servicios. Los datos del evento deben registrarse manualmente o adjuntarse desde el PDF o PowerPoint de la cotización.</p>`;
  if(replace){const ok=r.quoteTotal!==null&&Math.abs(r.quoteTotal-r.suma)<.011;
-  h+=r.quoteTotal===null?`<div class="al w"><b>No encontré el total en el archivo</b>Las filas suman ${esc(money(r.suma,c))}. Compárelo con su cotización.</div>`
+  h+=r.quoteTotal===null?`<div class="al w"><b>No se identificó el total en el archivo</b>Las filas suman ${esc(money(r.suma,c))}. Compárelo con su cotización.</div>`
    :ok?`<div class="al i"><b>El total cuadra</b>Las filas suman ${esc(money(r.suma,c))}, igual que la cotización.</div>`
    :`<div class="al"><b>EL TOTAL NO CUADRA</b>La cotización dice ${esc(money(r.quoteTotal,c))} y las filas suman ${esc(money(r.suma,c))}. Revise la lista antes de descargar.</div>`}
  else if(r.ok)h+=`<p class="note">No se cambió la lista de servicios que ya tenía.</p>`;
  if(!F.includes("anexo")&&r.ok)h+=`<p class="note">Este contrato no lleva lista de servicios.</p>`;
  h+=r.warnings.map(w=>`<div class="al w">${esc(w)}</div>`).join("");
- if(kept.length)h+=`<h3>Ya estaba escrito y no se cambió</h3>`+li(kept.map(([k,a,b])=>`${COTL[k]}: «${esc(a)}» (el archivo dice «${esc(b)}»)`));
- h+=`<h3>Falta completar</h3>`+(miss.length?li(miss.map(f=>esc(labels[f]||f))):"<p>Nada: ya puede revisar y descargar.</p>");
+ if(kept.length)h+=`<h3>Datos ya registrados que no se modificaron</h3>`+li(kept.map(([k,a,b])=>`${COTL[k]}: «${esc(a)}» (el archivo dice «${esc(b)}»)`));
+ h+=`<h3>Falta completar</h3>`+(miss.length?li(miss.map(f=>esc(labels[f]||f))):"<p>Ninguno: puede revisar y descargar el contrato.</p>");
  if(r.ENCARGADO){const t=emp(m,data())?"rep":"cliente";h+=`<p>Contacto de la cotización: <b>${esc(r.ENCARGADO)}</b>. No se puso como ${t==="rep"?"representante legal":"cliente"}: confirme quién firma. <button type="button" class="lk" data-use="${t}">Usarlo como ${t==="rep"?"representante":"nombre del cliente"}</button></p>`}
  h+=`<p>Contrato elegido: <b>${esc(MODELS[m].n)}</b>. Puede cambiarlo abajo.</p>`;
  const box=$("cotSum");box.innerHTML=h;box.hidden=false;box.dataset.enc=r.ENCARGADO}
@@ -946,12 +946,12 @@ async function textoDe(file){
 const GEN={cliente:"Nombre de la empresa",nit:"NIT",domicilio:"Domicilio",rep:"Representante legal",ci:"C.I.",poder:"Nº de poder",fPoder:"Fecha del poder",notaria:"Notaría"};
 async function cargarGenerales(files){
  const box=$("genSum"),got=[],kept=[],bad=[];box.hidden=false;
- for(const f of files){box.textContent="Leyendo "+f.name+"… (una foto o un escaneo puede tardar un minuto)";
-  try{const R=parseGenerales(await textoDe(f));if(!Object.keys(R).length){bad.push(f.name+": no reconocí datos de un NIT ni de un Poder");continue}
+ for(const f of files){box.textContent="Leyendo "+f.name+"… (la lectura de una fotografía o un escaneo puede tardar un minuto)";
+  try{const R=parseGenerales(await textoDe(f));if(!Object.keys(R).length){bad.push(f.name+": no se identificaron datos de un NIT ni de un Poder");continue}
    for(const [k,v] of Object.entries(R)){const old=$(k).value.trim();if(!old){$(k).value=v;got.push(k)}else if(old.toLowerCase()!==v.toLowerCase())kept.push(`${GEN[k]}: el archivo dice «${v}»`)}}
   catch(e){bad.push(f.name+": no se pudo leer ("+(e&&e.message||e||"error")+")")}}
  const li=a=>"<ul>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
- box.innerHTML=(got.length?"<b>Se llenó solo. Compare cada dato con el documento:</b>"+li(got.map(k=>`${GEN[k]}: ${$(k).value}`)):"<b>No se llenó ningún dato nuevo.</b>")+(kept.length?"<p>Ya estaba escrito y no se cambió:</p>"+li(kept):"")+(bad.length?li(bad):"")+(got.length?'<p><button type="button" class="btn2" data-legal>Informar a Legal</button></p>':"");
+ box.innerHTML=(got.length?"<b>Datos completados automáticamente. Verifique cada uno con el documento:</b>"+li(got.map(k=>`${GEN[k]}: ${$(k).value}`)):"<b>No se completó ningún dato nuevo.</b>")+(kept.length?"<p>Datos ya registrados que no se modificaron:</p>"+li(kept):"")+(bad.length?li(bad):"")+(got.length?'<p><button type="button" class="btn2" data-legal>Informar a Legal</button></p>':"");
  render()}
 $("genFile").addEventListener("change",e=>{e.stopPropagation();const f=[...e.target.files];e.target.value="";cargarGenerales(f)});
 for(const t of ["dragenter","dragover","dragleave","drop"])$("genDrop").addEventListener(t,e=>{e.preventDefault();$("genDrop").classList.toggle("over",t==="dragenter"||t==="dragover");if(t==="drop")cargarGenerales([...e.dataTransfer.files])});
