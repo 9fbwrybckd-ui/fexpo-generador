@@ -545,7 +545,7 @@ function legalMail(m,d,items){
  const L=["Aviso a Legal desde el generador de contratos.","",`Contrato: ${MODELS[m].n}`,`Evento: E.V. ${t("ev")}${t("ev").includes("/")?"":"/"+(String(d.fFirma||d.fEvento||"").slice(0,4)||new Date().getFullYear())} · ${t("evento")}`,`Salón: ${t("lugar")}`,`Fecha del evento: ${d.fEvento?longDate(d.fEvento):"(sin llenar)"}`,
   `Cliente: ${t("cliente")} (${d.cli==="nue"?"cliente nuevo":d.cli==="rec"?"cliente recurrente":"sin indicar"})`,
   j?`NIT: ${t("nit")} · Representante: ${t("rep")} · C.I.: ${t("ci")}`:`C.I.: ${t("ci")}`,
-  ...(j?[`Poder notarial Nº ${t("poder")} del ${d.fPoder?longDate(d.fPoder):"(sin llenar)"} · Notaría Nº ${t("notaria")}`]:[`Domicilio: ${t("domicilio")}`]),`Correo: ${t("email")}${String(d.tel||"").trim()?" · Teléfono: "+t("tel"):""}`,`Total: ${tot}`,"","Motivo del aviso:",...legalReasons(d).map(x=>"- "+x)];
+  ...(j?[`Poder notarial Nº ${t("poder")} del ${d.fPoder?longDate(d.fPoder):"(sin llenar)"} · Notaría Nº ${t("notaria")}`]:[`Domicilio: ${t("domicilio")}`]),`Correo: ${t("email")}${String(d.tel||"").trim()?" · Teléfono: "+t("tel"):""}`,`Total: ${tot}`,"","Motivo del aviso:",...(legalReasons(d).length?legalReasons(d):["Revisar los datos generales del cliente"]).map(x=>"- "+x)];
  return `mailto:${LEGAL}?subject=${encodeURIComponent(`Aviso a Legal · E.V. ${String(d.ev||"").trim()||"s/n"} · ${String(d.cliente||"").trim()||"sin nombre"}`)}&body=${encodeURIComponent(L.join("\r\n"))}`}
 
 /* ===== Cotización (PDF, PPTX o XLSX) -> datos del contrato. Sin DOM: check.py lo prueba en Node ===== */
@@ -832,9 +832,11 @@ async function enviarAviso(m,d){
  if(enviados.has(body))return true;
  try{const j=await(await fetch(AVISO_URL,{method:"POST",body})).json();if(j.ok){enviados.add(body);avisado=legalReasons(d).join("|");render();return true}}catch(e){}
  return false}
-["legalBtn","ddBtn"].forEach(id=>$(id).addEventListener("click",async()=>{const d=data();
+async function informarLegal(){const d=data();
  if(AVISO_URL){say("Enviando a Legal…");if(await enviarAviso(model(),d))return say("Aviso enviado a Legal.");say("No se pudo enviar solo. Se abre el correo para enviarlo a mano.")}
- avisado=legalReasons(d).join("|");render();location.href=legalMail(model(),d,items)}));
+ avisado=legalReasons(d).join("|");render();location.href=legalMail(model(),d,items)}
+["legalBtn","ddBtn"].forEach(id=>$(id).addEventListener("click",informarLegal));
+$("genSum").addEventListener("click",e=>{if(e.target.closest("[data-legal]"))informarLegal()});
 $("modelo").addEventListener("change",e=>{if(e.target.name==="tipo")tipos[kind(model())]=e.target.value;drawRows();render()});
 $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;items.splice(+b.dataset.del,1);drawRows();render()});
 $("add").addEventListener("click",()=>{const last=items[items.length-1];items.push({cat:last?last.cat:"",desc:"",qty:1,pu:""});drawRows();render();$("rows").querySelectorAll("tr:last-child input")[1].focus()});
@@ -854,12 +856,7 @@ $("dl").addEventListener("click",async()=>{
  try{say("Generando…");const blob=new Blob([docx(m,d,items)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
   if(dlNS)await dlNS.save({filename:name,data:blob});
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
-  say("Contrato descargado: "+name);
-  if(AVISO_URL)say("Contrato descargado. "+(await enviarAviso(m,d)?"Los datos se enviaron a Legal.":"No se pudo avisar a Legal: use el botón «Avisar a Legal»."))
-  else{const u=legalMail(m,d,items);if(!enviados.has(u)){enviados.add(u);avisado=legalReasons(d).join("|");render();
-   /* sale desde el correo de la máquina: queda escrito y la persona toca Enviar */
-   setTimeout(()=>{const l=document.createElement("a");l.href=u;l.click()},1200);
-   say("Contrato descargado. Se abre el correo para Legal: revíselo y toque Enviar.")}}}
+  say("Contrato descargado: "+name);}
  catch(e){say(e&&e.code==="declined"?"Descarga cancelada.":"No se pudo descargar ("+(e&&(e.code||e.message)||"error")+").")}});
 /* paso actual según lo que se ve en pantalla */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const n=e.target.dataset.step;
@@ -952,7 +949,7 @@ async function cargarGenerales(files){
    for(const [k,v] of Object.entries(R)){const old=$(k).value.trim();if(!old){$(k).value=v;got.push(k)}else if(old.toLowerCase()!==v.toLowerCase())kept.push(`${GEN[k]}: el archivo dice «${v}»`)}}
   catch(e){bad.push(f.name+": no se pudo leer ("+(e&&e.message||e||"error")+")")}}
  const li=a=>"<ul>"+a.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
- box.innerHTML=(got.length?"<b>Se llenó solo. Compare cada dato con el documento:</b>"+li(got.map(k=>`${GEN[k]}: ${$(k).value}`)):"<b>No se llenó ningún dato nuevo.</b>")+(kept.length?"<p>Ya estaba escrito y no se cambió:</p>"+li(kept):"")+(bad.length?li(bad):"");
+ box.innerHTML=(got.length?"<b>Se llenó solo. Compare cada dato con el documento:</b>"+li(got.map(k=>`${GEN[k]}: ${$(k).value}`)):"<b>No se llenó ningún dato nuevo.</b>")+(kept.length?"<p>Ya estaba escrito y no se cambió:</p>"+li(kept):"")+(bad.length?li(bad):"")+(got.length?'<p><button type="button" class="btn2" data-legal>Informar a Legal</button></p>':"");
  render()}
 $("genFile").addEventListener("change",e=>{e.stopPropagation();const f=[...e.target.files];e.target.value="";cargarGenerales(f)});
 for(const t of ["dragenter","dragover","dragleave","drop"])$("genDrop").addEventListener(t,e=>{e.preventDefault();$("genDrop").classList.toggle("over",t==="dragenter"||t==="dragover");if(t==="drop")cargarGenerales([...e.dataTransfer.files])});
