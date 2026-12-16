@@ -855,7 +855,11 @@ $("dl").addEventListener("click",async()=>{
   if(dlNS)await dlNS.save({filename:name,data:blob});
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
   say("Contrato descargado: "+name);
-  if(AVISO_URL)say("Contrato descargado. "+(await enviarAviso(m,d)?"Los datos se enviaron a Legal.":"No se pudo avisar a Legal: use el botón «Avisar a Legal»."))}
+  if(AVISO_URL)say("Contrato descargado. "+(await enviarAviso(m,d)?"Los datos se enviaron a Legal.":"No se pudo avisar a Legal: use el botón «Avisar a Legal»."))
+  else{const u=legalMail(m,d,items);if(!enviados.has(u)){enviados.add(u);avisado=legalReasons(d).join("|");render();
+   /* sale desde el correo de la máquina: queda escrito y la persona toca Enviar */
+   setTimeout(()=>{const l=document.createElement("a");l.href=u;l.click()},1200);
+   say("Contrato descargado. Se abre el correo para Legal: revíselo y toque Enviar.")}}}
  catch(e){say(e&&e.code==="declined"?"Descarga cancelada.":"No se pudo descargar ("+(e&&(e.code||e.message)||"error")+").")}});
 /* paso actual según lo que se ve en pantalla */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const n=e.target.dataset.step;
